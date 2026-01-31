@@ -1,7 +1,7 @@
 /* Resume Maker Styles */
 
 :root {
-  --primary-color: #6e1e468c; /* pinkish */
+  --primary-color: #FF69B4; /* Hot pink for primary elements */
   --secondary-color: #00CED1; /* cyan green */
   --success-color: #28a745;
   --danger-color: #dc3545;
@@ -36,21 +36,20 @@ body {
   background-repeat: no-repeat;
   background-color: #FFD8DF;
   /* fallback color */
-  color: #2C3E50;
+  color: var(--dark-color); /* Dark text in light mode */
   font-family: 'Poppins', sans-serif;
   padding-top: 56px; /* Account for fixed navbar */
 }
 
 
-/* Navbar */
+/* Navbar Styles */
 .navbar {
-  background-color: #a1e2cda8 !important; /* light pink to match body */
+  background-color: #FFD8DF !important; /* Light pink background */
 }
 
-/* Cards */
+/* Card Styles */
 .card {
-  background-color: #F0FFDF;
-  /* light pastel green */
+  background-color: #F0FFDF; /* Light pastel green background */
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s, box-shadow 0.2s;
@@ -61,10 +60,9 @@ body {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Buttons */
+/* Button Styles */
 .btn-primary {
-  background-color: #5c1a25b7;
-  /* soft pink */
+  background-color: var(--primary-color); /* Hot pink background */
   border: none;
   color: #fff;
   transition: background-color 0.2s;
@@ -76,15 +74,13 @@ body {
 }
 
 .btn-secondary {
-  background-color: #A8DF8E;
-  /* pastel green */
+  background-color: var(--secondary-color); /* Cyan green background */
   border: none;
   color: #fff;
 }
 
 .btn-secondary:hover {
-  background-color: #86C364;
-  /* darker green on hover */
+  background-color: #00BFBF; /* Darker cyan green on hover */
 }
 
 /* Inputs and Textareas */
@@ -98,9 +94,9 @@ textarea {
 
 input:focus,
 textarea:focus {
-  border-color: #A8DF8E;
+  border-color: var(--secondary-color);
   outline: none;
-  box-shadow: 0 0 0 2px rgba(168, 223, 142, 0.2);
+  box-shadow: 0 0 0 2px rgba(0, 206, 209, 0.2); /* Cyan green focus ring */
 }
 
 /* Navbar and Header */
@@ -127,8 +123,12 @@ h6 {
 }
 
 body.dark-mode {
-  background-color: var(--bg-dark);
-  color: var(--text-dark);
+  background-image: url('https://img.freepik.com/free-vector/dark-wavy-luxury-abstraction-background_23-2148400791.jpg?semt=ais_hybrid&w=740&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--bg-dark); /* fallback */
+  color: green;
 }
 
 body.dark-mode .card {
@@ -428,59 +428,4 @@ body {
 
 .select-template-btn:hover {
   transform: scale(1.05);
-}
-
-/* Dark Mode Styles */
-body.dark-mode {
-  background-image: url('https://wallpapercave.com/wp/wp6127354.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: var(--bg-dark); /* fallback */
-  color: var(--text-dark);
-}
-
-body.dark-mode .card {
-  background-color: var(--card-bg-dark);
-  color: var(--text-dark);
-  border-color: var(--border-dark);
-}
-
-body.dark-mode .form-control {
-  background-color: var(--input-bg-dark);
-  color: var(--text-dark);
-  border-color: var(--border-dark);
-}
-
-body.dark-mode .form-control:focus {
-  background-color: var(--input-bg-dark);
-  color: var(--text-dark);
-  border-color: var(--primary-color);
-}
-
-body.dark-mode .btn {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-body.dark-mode .btn-primary {
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-body.dark-mode .btn-secondary {
-  background-color: var(--secondary-color);
-  border-color: var(--secondary-color);
-}
-
-body.dark-mode .navbar {
-  background-color: var(--card-bg-dark) !important;
-  color: var(--text-dark);
-}
-
-body.dark-mode .navbar-nav .nav-link {
-  color: var(--text-dark) !important;
-}
-
-body.dark-mode .navbar-brand {
-  color: var(--primary-color) !important;
 }

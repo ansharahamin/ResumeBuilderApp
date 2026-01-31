@@ -1,19 +1,17 @@
 // Resume Maker Application JavaScript
 
-// DOM Elements
+// DOM Element References
 const loginForm = document.getElementById('loginForm');
 const signupForm = document.getElementById('signupForm');
 const resumeForm = document.getElementById('resumeForm');
 const resumesList = document.getElementById('resumesList');
 const userWelcome = document.getElementById('userWelcome');
-const resumeCount = document.getElementById('resumeCount');
-const lastUpdated = document.getElementById('lastUpdated');
 const noResumes = document.getElementById('noResumes');
 
-// Global variable for all resumes
-let allResumes = [];
+// Global Variables
+let allResumes = []; // Stores all resumes for the current user
 
-// Initialize the application
+// Application Initialization
 document.addEventListener('DOMContentLoaded', function () {
   // Initialize theme
   initTheme();
@@ -30,10 +28,11 @@ document.addEventListener('DOMContentLoaded', function () {
       loadResumes();
       // Add search functionality
       const searchInput = document.getElementById('searchInput');
-      if (searchInput) {
-        searchInput.addEventListener('input', function() {
-          const query = this.value.toLowerCase();
-          // Filter resumes by name only (case-insensitive)
+      const searchBtn = document.getElementById('searchBtn');
+      if (searchInput && searchBtn) {
+        searchBtn.addEventListener('click', function() {
+          const query = searchInput.value.toLowerCase();
+          // Filter resumes by name (case-insensitive partial match)
           const filtered = allResumes.filter(resume => resume.fullName.toLowerCase().includes(query));
           displayResumes(filtered);
         });
