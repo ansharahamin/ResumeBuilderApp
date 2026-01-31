@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Resume Template</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="myStyle.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<body>
+        <nav class="navbar navbar-expand-lg mb-3 my-navbar-bg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><img width="50px" src="https://www.thegreatapps.com/application/upload/Apps/2019/07/resume-maker-app-147.png" alt=""></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item text-white">
+          <a style="color: aliceblue;" class="nav-link active text-white" aria-current="page" href="#">  Home</a>
+        </li>
+        <li class="nav-item text-white">
+          <a class="nav-link" href="#">About</a>
+        </li>
+        <li class="nav-item text-white">
+          <a class="nav-link" href="#">Contact</a>
+        </li>
+        <li class="nav-item text-white">
+          <a class="nav-link" onclick="logout()">Logout</a>
+        </li> 
+      </ul>
+    </div>
+  </div>
+</nav>
+  <div id="authSection">
+    <h2><strong>CV Maker</strong></h2>
+
+    <div id="signup">
+      <h3><strong>Signup</strong></h3>
+      <input class="text-black" type="text" id="signupName" placeholder="Name">
+      <input class="text-black" type="email" id="signupEmail" placeholder="Email">
+      <input class="text-black" type="password" id="signupPassword" placeholder="Password">
+      <button onclick="signup()"><strong>Signup</strong></button>
+      <p onclick="toggleAuth()"><strong>Already have an account? Login</strong></p>
+    </div>
+
+    <div id="login" class="hidden">
+      <h3><strong>Login</strong></h3>
+      <input class="text-black" type="email" id="loginEmail" placeholder="Email">
+      <input class="text-black" type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()"><strong>Login</strong></button>
+      <p onclick="toggleAuth()"><strong>Create new account</strong></p>
+    </div>
+  </div>
+  <h1 class="title">Welcome to Free Resume Builder</h1>
+  <h2 class="title">Choose Your Resume Template</h2>
+
+  <div class="template-grid">
+    <div class="template-card" onclick="selectTemplate('template1')">
+      <img src="/assets/template1-preview.png.png" alt="Template 1">
+      <p>Professional Resume</p>
+    </div>
+
+    <div class="template-card" onclick="selectTemplate('template2')">
+      <img src="/assets/template2-preview.png.png" alt="Template 2">
+      <p>Modern Resume</p>
+    </div>
+  </div>
+
+  <script>
+    function selectTemplate(templateName) {
+      localStorage.setItem('selectedTemplate', templateName);
+      window.location.href = 'form.html';
+    }
+  </script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

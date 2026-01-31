@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Maker - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-primary fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="assets/img.png" alt="Resume Maker" height="40"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <button id="themeToggle" class="nav-link text-white" onclick="toggleTheme()" title="Toggle Theme" style="background: none; border: none; cursor: pointer;">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <span class="navbar-text me-3" id="userWelcome"></span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="logout()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-8 offset-md-2">
+        <div class="text-center mb-5">
+          <h1 class="">Welcome to Your Dashboard</h1>
+          <p class="lead">Manage your resumes easily</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-plus-circle-fill text-primary" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Create New Resume</h5>
+                <p class="card-text">Choose a template and start building your resume</p>
+                <a href="templates.html" class="btn btn-primary">Create Resume</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-list-ul text-success" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">View My Resumes</h5>
+                <p class="card-text">See all your saved resumes</p>
+                <a href="resumes.html" class="btn btn-success">View Resumes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>My Resumes</h3>
+            <a href="resumes.html" class="btn btn-outline-primary">View All</a>
+          </div>
+
+          <div id="dashboardResumes" class="row g-3">
+            <!-- Recent resumes will be loaded here -->
+            <div class="col-12 text-center text-muted">
+              <p>No resumes yet. <a href="templates.html">Create your first resume</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

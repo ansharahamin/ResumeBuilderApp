@@ -1,0 +1,486 @@
+/* Resume Maker Styles */
+
+:root {
+  --primary-color: #6e1e468c; /* pinkish */
+  --secondary-color: #00CED1; /* cyan green */
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --white: #ffffff;
+  --border-color: #dee2e6;
+  --shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  /* Dark mode variables */
+  --bg-dark: #1a1a1a;
+  --text-dark: #f8f9fa;
+  --card-bg-dark: #68686877;
+  --input-bg-dark: #333;
+  --border-dark: #555;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Base Body */
+body {
+  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX9R9qeanfxjMODGRgK_Lx9pgzgwgZ7zEmwQ&s');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #FFD8DF;
+  /* fallback color */
+  color: #2C3E50;
+  font-family: 'Poppins', sans-serif;
+  padding-top: 56px; /* Account for fixed navbar */
+}
+
+
+/* Navbar */
+.navbar {
+  background-color: #a1e2cda8 !important; /* light pink to match body */
+}
+
+/* Cards */
+.card {
+  background-color: #F0FFDF;
+  /* light pastel green */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #5c1a25b7;
+  /* soft pink */
+  border: none;
+  color: #fff;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #FF7B94;
+  /* darker pink on hover */
+}
+
+.btn-secondary {
+  background-color: #A8DF8E;
+  /* pastel green */
+  border: none;
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #86C364;
+  /* darker green on hover */
+}
+
+/* Inputs and Textareas */
+input,
+textarea {
+  border: 1px solid #FFAAB8;
+  border-radius: 8px;
+  padding: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #A8DF8E;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(168, 223, 142, 0.2);
+}
+
+/* Navbar and Header */
+.navbar,
+.template-selection {
+  background-color: #FFD8DF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Hover Effect for CV Preview Cards */
+.cv-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #2C3E50;
+}
+
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+body.dark-mode .card {
+  background-color: var(--card-bg-dark);
+  color: var(--text-dark);
+  border-color: var(--border-dark);
+}
+
+body.dark-mode .form-control {
+  background-color: var(--input-bg-dark);
+  color: var(--text-dark);
+  border-color: var(--border-dark);
+}
+
+body.dark-mode .form-control:focus {
+  background-color: var(--input-bg-dark);
+  color: var(--text-dark);
+  border-color: var(--primary-color);
+}
+
+body.dark-mode .btn {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+body.dark-mode .btn-secondary {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+body.dark-mode .navbar {
+  background-color: var(--card-bg-dark) !important;
+  color: var(--text-dark);
+}
+
+body.dark-mode .navbar-nav .nav-link {
+  color: var(--text-dark) !important;
+}
+
+body.dark-mode .navbar-brand {
+  color: var(--primary-color) !important;
+}
+
+/* Navbar text (Welcome user) white in dark mode */
+body.dark-mode .navbar-text {
+  color: var(--text-dark) !important;
+}
+
+/* Navbar toggler white in dark mode */
+body.dark-mode .navbar-toggler {
+  color: white !important;
+  border-color: white !important;
+}
+
+/* Center navbar content on small screens */
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    text-align: center;
+  }
+}
+
+/* CV Preview Text - Always Black for Professional Look */
+#resumePreview {
+  color: black !important;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--light-color);
+  color: var(--dark-color);
+  line-height: 1.6;
+}
+
+/* Navigation */
+.navbar-brand {
+  font-weight: bold;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Forms */
+.form-control {
+  border-radius: 0.375rem;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.btn {
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Resume Cards */
+.resume-card {
+  background: var(--white);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease-in-out;
+}
+
+.resume-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.resume-card h5 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.resume-card .btn {
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Resume Templates */
+.resume-template {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+.resume-template h1 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.resume-template h2 {
+  color: var(--dark-color);
+  margin: 1.5rem 0 0.5rem 0;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 0.25rem;
+}
+
+.resume-template p {
+  margin-bottom: 1rem;
+}
+
+/* Modal */
+.modal-content {
+  border-radius: 0.5rem;
+  border: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .resume-template {
+    padding: 1rem;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Dashboard Stats */
+.stats-card {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+.stats-card h4 {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+/* Template Selection */
+.template-option {
+  border: 2px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.template-option:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.template-option.selected {
+  border-color: var(--primary-color);
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Loading Animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--white);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Utility Classes */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow) !important;
+}
+
+.shadow {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.rounded {
+  border-radius: 0.375rem !important;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary-color), #0056b3);
+}
+
+/* Template Selection Page */
+.template-card {
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.template-card:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+.template-preview {
+  background: #f8f9fa;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.select-template-btn {
+  transition: all 0.2s ease-in-out;
+}
+
+.select-template-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background-image: url('https://wallpapercave.com/wp/wp6127354.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--bg-dark); /* fallback */
+  color: var(--text-dark);
+}
+
+body.dark-mode .card {
+  background-color: var(--card-bg-dark);
+  color: var(--text-dark);
+  border-color: var(--border-dark);
+}
+
+body.dark-mode .form-control {
+  background-color: var(--input-bg-dark);
+  color: var(--text-dark);
+  border-color: var(--border-dark);
+}
+
+body.dark-mode .form-control:focus {
+  background-color: var(--input-bg-dark);
+  color: var(--text-dark);
+  border-color: var(--primary-color);
+}
+
+body.dark-mode .btn {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+body.dark-mode .btn-secondary {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+body.dark-mode .navbar {
+  background-color: var(--card-bg-dark) !important;
+  color: var(--text-dark);
+}
+
+body.dark-mode .navbar-nav .nav-link {
+  color: var(--text-dark) !important;
+}
+
+body.dark-mode .navbar-brand {
+  color: var(--primary-color) !important;
+}

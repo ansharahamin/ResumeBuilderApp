@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Maker - Preview Resume</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-primary fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="assets/img.png" alt="Resume Maker" height="40"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="templates.html">Templates</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="resumes.html">My Resumes</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <button id="themeToggle" class="nav-link text-white" onclick="toggleTheme()" title="Toggle Theme" style="background: none; border: none; cursor: pointer;">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <span class="navbar-text me-3" id="userWelcome"></span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="logout()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2>Resume Preview</h2>
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-success" id="saveBtn">
+              <i class="bi bi-check-circle"></i> Save Resume
+            </button>
+            <button type="button" class="btn btn-warning" id="editBtn">
+              <i class="bi bi-pencil"></i> Edit
+            </button>
+            <button type="button" class="btn btn-danger" id="deleteBtn" style="display: none;">
+              <i class="bi bi-trash"></i> Delete
+            </button>
+            <button type="button" class="btn btn-info" id="previewPdfBtn">
+              <i class="bi bi-eye"></i> Preview PDF
+            </button>
+            <button type="button" class="btn btn-primary" id="downloadBtn">
+              <i class="bi bi-download"></i> Download PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="card shadow">
+          <div class="card-body p-4">
+            <div id="resumePreview" class="text-center">
+              <!-- Resume content will be loaded here -->
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-2">Generating your resume...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PDF Preview Modal -->
+    <div class="modal fade" id="pdfPreviewModal" tabindex="-1" aria-labelledby="pdfPreviewModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="pdfPreviewModalLabel">PDF Preview</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <iframe id="pdfIframe" style="width:100%; height:500px;" frameborder="0"></iframe>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary" id="downloadFromPreviewBtn">Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Preview page specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get resume data from localStorage (set by form submission)
+      const previewData = JSON.parse(localStorage.getItem('resumePreview') || 'null');
+
+      if (previewData) {
+        // Generate and display the resume
+        displayResumePreview(previewData);
+
+        // Setup button event listeners
+        setupPreviewButtons(previewData);
+      } else {
+        // No preview data, redirect to form
+        window.location.href = 'form.html';
+      }
+    });
+
+    function displayResumePreview(resumeData) {
+      let html = '';
+      if (resumeData.template === 'template1') {
+        html = getTemplate1(resumeData);
+      } else if (resumeData.template === 'template2') {
+        html = getTemplate2(resumeData);
+      } else if (resumeData.template === 'template3') {
+        html = getTemplate3(resumeData);
+      } else {
+        html = getTemplate1(resumeData);
+      }
+
+      document.getElementById('resumePreview').innerHTML = html;
+    }
+
+    function setupPreviewButtons(resumeData) {
+      // Save button
+      document.getElementById('saveBtn').addEventListener('click', function() {
+        saveResumeFromPreview(resumeData);
+      });
+
+      // Edit button
+      document.getElementById('editBtn').addEventListener('click', function() {
+        editResumeFromPreview(resumeData);
+      });
+
+      // Delete button (only shown for existing resumes)
+      const deleteBtn = document.getElementById('deleteBtn');
+      if (resumeData.id) {
+        deleteBtn.style.display = 'inline-block';
+        deleteBtn.addEventListener('click', function() {
+          if (confirm('Are you sure you want to delete this resume?')) {
+            deleteResume(resumeData.id);
+            window.location.href = 'resumes.html';
+          }
+        });
+      }
+
+      // Download button
+      document.getElementById('downloadBtn').addEventListener('click', function() {
+        const html = document.getElementById('resumePreview').innerHTML;
+        const filename = `${resumeData.fullName.replace(/\s+/g, '_')}_CV.pdf`;
+        downloadResume(html, filename);
+      });
+
+      // Preview PDF button
+      document.getElementById('previewPdfBtn').addEventListener('click', function() {
+        const html = document.getElementById('resumePreview').innerHTML;
+        previewPdf(html);
+      });
+
+      // Download from preview modal
+      document.getElementById('downloadFromPreviewBtn').addEventListener('click', function() {
+        const html = document.getElementById('resumePreview').innerHTML;
+        const filename = `${resumeData.fullName.replace(/\s+/g, '_')}_CV.pdf`;
+        downloadResume(html, filename);
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('pdfPreviewModal'));
+        modal.hide();
+      });
+    }
+
+    function saveResumeFromPreview(resumeData) {
+      const currentUser = getCurrentUser();
+      if (!currentUser) {
+        alert('Please login to save resumes');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // Create resume object with user ID
+      const resumeToSave = {
+        ...resumeData,
+        id: resumeData.id || Date.now().toString(),
+        userId: currentUser.id,
+        createdAt: resumeData.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      // Save to localStorage
+      const resumes = getResumes();
+      const existingIndex = resumes.findIndex(r => r.id === resumeToSave.id);
+
+      if (existingIndex >= 0) {
+        resumes[existingIndex] = resumeToSave;
+      } else {
+        resumes.push(resumeToSave);
+      }
+
+      localStorage.setItem('resumes', JSON.stringify(resumes));
+
+      // Clear preview data
+      localStorage.removeItem('resumePreview');
+
+      alert('Resume saved successfully!');
+      window.location.href = 'resumes.html';
+    }
+
+    function editResumeFromPreview(resumeData) {
+      // Store current data for editing
+      localStorage.setItem('editResumeData', JSON.stringify(resumeData));
+      localStorage.removeItem('resumePreview');
+
+      // Redirect to form
+      window.location.href = 'form.html';
+    }
+  </script>
+</body>
+</html>

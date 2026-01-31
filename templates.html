@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Maker - Choose Template</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-primary fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="assets/img.png" alt="Resume Maker" height="40"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="resumes.html">My Resumes</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <button id="themeToggle" class="nav-link text-white" onclick="toggleTheme()" title="Toggle Theme" style="background: none; border: none; cursor: pointer;">
+              <span id="themeIcon">🌙</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <span class="navbar-text me-3" id="userWelcome"></span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="logout()">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="text-center mb-5">
+      <h1>Choose Your Resume Template</h1>
+      <p class="lead">Select a professional template that best represents your style</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Template 1: Professional -->
+      <div class="col-lg-4">
+        <div class="template-card card h-100 shadow-lg border-0" data-template="template1">
+          <div class="card-header bg-primary text-white text-center py-3">
+            <h4 class="mb-0">Professional Template</h4>
+            <small>Clean and traditional design</small>
+          </div>
+          <div class="card-body p-0">
+            <div class="template-preview p-4" id="template1-preview">
+              <!-- Template 1 Preview -->
+              <div class="resume-template" style="font-family: Arial, sans-serif; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transform: scale(0.6); transform-origin: top center;">
+                <header style="text-align: center; border-bottom: 3px solid #007bff; padding-bottom: 15px; margin-bottom: 20px;">
+                  <h1 style="color: #007bff; margin: 0; font-size: 2em;">John Doe</h1>
+                  <h2 style="color: #666; margin: 8px 0; font-size: 1.2em;">Software Developer</h2>
+                  <div style="color: #666; font-size: 0.8em;">
+                    <p style="margin: 4px 0;">john.doe@email.com | (555) 123-4567</p>
+                    <p style="margin: 4px 0;">123 Main St, New York, NY</p>
+                  </div>
+                </header>
+
+                <section style="margin-bottom: 15px;">
+                  <h3 style="color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 3px; font-size: 1.1em;">Professional Summary</h3>
+                  <p style="line-height: 1.5; margin-top: 8px; font-size: 0.9em;">Experienced software developer with 5+ years of expertise in full-stack development...</p>
+                </section>
+
+                <section style="margin-bottom: 15px;">
+                  <h3 style="color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 3px; font-size: 1.1em;">Education</h3>
+                  <p style="line-height: 1.5; margin-top: 8px; font-size: 0.9em; white-space: pre-line;">Bachelor of Science in Computer Science
+University of Technology, 2018</p>
+                </section>
+
+                <section style="margin-bottom: 15px;">
+                  <h3 style="color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 3px; font-size: 1.1em;">Skills</h3>
+                  <p style="line-height: 1.5; margin-top: 8px; font-size: 0.9em;">JavaScript, Python, React, Node.js, SQL</p>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer bg-light text-center p-3">
+            <button class="btn btn-primary btn-lg w-100 select-template-btn" data-template="template1">
+              Select This Template
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 2: Modern -->
+      <div class="col-lg-4">
+        <div class="template-card card h-100 shadow-lg border-0" data-template="template2">
+          <div class="card-header bg-success text-white text-center py-3">
+            <h4 class="mb-0">Modern Template</h4>
+            <small>Contemporary gradient design</small>
+          </div>
+          <div class="card-body p-0">
+            <div class="template-preview p-4" id="template2-preview">
+              <!-- Template 2 Preview -->
+              <div class="resume-template" style="font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transform: scale(0.6); transform-origin: top center;">
+                <header style="text-align: center; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                  <h1 style="color: white; margin: 0; font-size: 2em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">John Doe</h1>
+                  <h2 style="color: #ffd700; margin: 10px 0; font-size: 1.3em; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Software Developer</h2>
+                  <div style="color: #e0e0e0; font-size: 0.9em;">
+                    <p style="margin: 6px 0;">john.doe@email.com | (555) 123-4567</p>
+                    <p style="margin: 6px 0;">123 Main St, New York, NY</p>
+                  </div>
+                </header>
+
+                <section style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                  <h3 style="color: #ffd700; border-bottom: 2px solid #ffd700; padding-bottom: 5px; font-size: 1.2em;">Summary</h3>
+                  <p style="line-height: 1.6; color: #f0f0f0; margin-top: 8px; font-size: 0.9em;">Experienced software developer with 5+ years of expertise...</p>
+                </section>
+
+                <section style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                  <h3 style="color: #ffd700; border-bottom: 2px solid #ffd700; padding-bottom: 5px; font-size: 1.2em;">Education</h3>
+                  <p style="line-height: 1.6; color: #f0f0f0; margin-top: 8px; font-size: 0.9em;">BS Computer Science, University of Technology</p>
+                </section>
+
+                <section style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px;">
+                  <h3 style="color: #ffd700; border-bottom: 2px solid #ffd700; padding-bottom: 5px; font-size: 1.2em;">Skills</h3>
+                  <p style="line-height: 1.6; color: #f0f0f0; margin-top: 8px; font-size: 0.9em;">JavaScript, Python, React, Node.js</p>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer bg-light text-center p-3">
+            <button class="btn btn-success btn-lg w-100 select-template-btn" data-template="template2">
+              Select This Template
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template 3: Classic -->
+      <div class="col-lg-4">
+        <div class="template-card card h-100 shadow-lg border-0" data-template="template3">
+          <div class="card-header bg-warning text-dark text-center py-3">
+            <h4 class="mb-0">Classic Template</h4>
+            <small>Elegant serif design</small>
+          </div>
+          <div class="card-body p-0">
+            <div class="template-preview p-4" id="template3-preview">
+              <!-- Template 3 Preview -->
+              <div class="resume-template" style="font-family: 'Georgia', serif; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-left: 5px solid #8B4513; transform: scale(0.6); transform-origin: top center;">
+                <header style="margin-bottom: 20px;">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                      <h1 style="color: #2C3E50; margin: 0; font-size: 2em; font-weight: bold;">John Doe</h1>
+                      <h2 style="color: #8B4513; margin: 8px 0; font-size: 1.2em; font-style: italic;">Software Developer</h2>
+                    </div>
+                    <div style="text-align: right; color: #666; font-size: 0.9em;">
+                      <p style="margin: 2px 0;">john.doe@email.com</p>
+                      <p style="margin: 2px 0;">(555) 123-4567</p>
+                      <p style="margin: 2px 0;">123 Main St, New York</p>
+                    </div>
+                  </div>
+                </header>
+
+                <section style="margin-bottom: 15px;">
+                  <h3 style="color: #2C3E50; border-bottom: 2px solid #8B4513; padding-bottom: 3px; font-size: 1.1em; font-weight: bold;">Professional Summary</h3>
+                  <p style="line-height: 1.6; margin-top: 8px; font-size: 0.9em;">Experienced software developer with 5+ years of expertise in full-stack development...</p>
+                </section>
+
+                <section style="margin-bottom: 15px;">
+                  <h3 style="color: #2C3E50; border-bottom: 2px solid #8B4513; padding-bottom: 3px; font-size: 1.1em; font-weight: bold;">Experience</h3>
+                  <p style="line-height: 1.6; margin-top: 8px; font-size: 0.9em;">Senior Developer at Tech Corp (2020-Present)</p>
+                </section>
+
+                <div style="display: flex; gap: 20px;">
+                  <section style="flex: 1;">
+                    <h3 style="color: #2C3E50; border-bottom: 2px solid #8B4513; padding-bottom: 3px; font-size: 1.1em; font-weight: bold;">Skills</h3>
+                    <ul style="margin-top: 8px; padding-left: 15px; font-size: 0.9em;">
+                      <li>JavaScript</li>
+                      <li>Python</li>
+                      <li>React</li>
+                    </ul>
+                  </section>
+                  <section style="flex: 1;">
+                    <h3 style="color: #2C3E50; border-bottom: 2px solid #8B4513; padding-bottom: 3px; font-size: 1.1em; font-weight: bold;">Languages</h3>
+                    <ul style="margin-top: 8px; padding-left: 15px; font-size: 0.9em;">
+                      <li>English</li>
+                      <li>Spanish</li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer bg-light text-center p-3">
+            <button class="btn btn-warning btn-lg w-100 select-template-btn" data-template="template3">
+              Select This Template
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <h3 class="text-center mb-4">Why Choose Our Templates?</h3>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="text-center">
+              <i class="bi bi-palette-fill text-primary" style="font-size: 3rem;"></i>
+              <h5 class="mt-3">Professional Design</h5>
+              <p>ATS-friendly templates that stand out to employers</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="text-center">
+              <i class="bi bi-phone-fill text-success" style="font-size: 3rem;"></i>
+              <h5 class="mt-3">Mobile Responsive</h5>
+              <p>Perfect display on all devices and screen sizes</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="text-center">
+              <i class="bi bi-file-earmark-pdf-fill text-danger" style="font-size: 3rem;"></i>
+              <h5 class="mt-3">PDF Ready</h5>
+              <p>Download your resume as a professional PDF</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Template selection functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const selectButtons = document.querySelectorAll('.select-template-btn');
+      const templateCards = document.querySelectorAll('.template-card');
+
+      selectButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const template = this.getAttribute('data-template');
+          localStorage.setItem('selectedTemplate', template);
+          window.location.href = 'form.html';
+        });
+      });
+
+      // Add hover effects
+      templateCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-5px)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
